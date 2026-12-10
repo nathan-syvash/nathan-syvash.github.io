@@ -598,6 +598,7 @@
       <button class="section-nav-item" data-target="supplier-rfqs" aria-label="Go to Supplier Communication and RFQs section"></button>
       <button class="section-nav-item" data-target="installation-constraints" aria-label="Go to Installation Requirements section"></button>
       <button class="section-nav-item" data-target="architecture-recommendation" aria-label="Go to Architecture Recommendation section"></button>
+      <button class="section-nav-item" data-target="lidar-pipeline" aria-label="Go to LiDAR Data Pipeline section"></button>
     </nav>
 
     <div class="content-shell">
@@ -608,10 +609,10 @@
 
         <section class="project-hero">
           <div class="project-main">
-            <div class="project-year">2026 — Ithaca Clean Energy</div>
+            <div class="project-year">2025–2026 · Ithaca Clean Energy</div>
             <h1 class="project-title">Industrial Monitoring System Deployment</h1>
             <p class="project-subtitle">
-              Designed and deployed monitoring infrastructure across two applications: a local-first IoT sensor network for industrial seafood storage, and a coastal vessel-tracking system using LiDAR and camera hardware for the City.
+              Monitoring hardware for two applications: a local-first IoT sensor network for industrial seafood storage, and a LiDAR and camera system for tracking vessels in a Bay Area estuary.
             </p>
           </div>
 
@@ -626,13 +627,13 @@
             </div>
             <div class="meta-row">
               <div class="meta-label">Outcomes</div>
-              <div class="meta-value">Deployed a LoRaWAN stack from concept to handoff. Delivered a sensor architecture recommendation and installation requirements for a $50K–$60K coastal monitoring system.</div>
+              <div class="meta-value">Deployed a LoRaWAN stack from concept to handoff, then fixed its field dropouts. Selected the LiDAR for a $50K–$60K coastal monitoring system, coordinated its purchase, and wrote the installation requirements.</div>
             </div>
           </aside>
         </section>
 
         <div class="chapter-header">
-          <span class="chapter-label">Project 1 — Summer 2025</span>
+          <span class="chapter-label">Project 1 · Summer 2025, follow-up in 2026</span>
           <div class="chapter-rule"></div>
         </div>
 
@@ -665,6 +666,21 @@
               IoT-enabled monitoring systems for industrial fishing and seafood storage developed during the Summer 2025 internship.
             </figcaption>
           </figure>
+
+          <article class="section-block">
+            <h2>2026 Follow-up: Fixing Data Dropouts</h2>
+            <p>
+              After I returned as a full-time engineer, I reviewed the data the system had logged and found gaps where readings dropped out.
+            </p>
+          </article>
+
+          <article class="section-block">
+            <ul>
+              <li>Reproduced the dropouts with forced-unplug tests to see how the server and gateway recovered.</li>
+              <li>Fixed them with auto-reconnect logic and added SQLite logging so readings were stored locally.</li>
+              <li>Wrote SQL queries on the SQLite store so the dashboard could export historical data by calendar date.</li>
+            </ul>
+          </article>
 
           <hr class="section-divider" />
 
@@ -708,7 +724,7 @@
         </section>
 
         <div class="chapter-header nav-target" id="coastal-monitoring" style="margin-top: 36px;">
-          <span class="chapter-label">Project 2 — Since Jan. 2026</span>
+          <span class="chapter-label">Project 2 · Jan. to May 2026</span>
           <div class="chapter-rule"></div>
         </div>
 
@@ -731,9 +747,9 @@
 
           <article class="section-block">
             <ul>
-              <li>Evaluated 5 LiDAR platforms against range, wavelength, IP rating, integration complexity, and cost.</li>
+              <li>Scored 12 LiDAR options in a weighted Excel matrix on range, environmental rating, power, integration risk, lead time, and cost.</li>
               <li>Identified wavelength as a primary filter: selected platforms operating at wavelengths with low water absorption to minimize surface noise and false returns in the estuary environment.</li>
-              <li>Scored each platform across coverage, environmental rating, integration risk, and procurement lead time to produce a ranked recommendation.</li>
+              <li>Flagged SAFE LiDAR Act procurement risk while weighing Chinese and U.S. options. I selected the AEye sensor from a U.S. vendor, and the team approved it.</li>
             </ul>
           </article>
 
@@ -775,6 +791,8 @@
               <li>Built RFQ packages for shortlisted LiDAR and camera hardware, including specification summaries and environmental requirements for vendor review.</li>
               <li>Communicated with suppliers and installers to confirm mounting options, IP ratings in marine exposure, and delivery timelines.</li>
               <li>Used supplier feedback to refine the final architecture and flag substitution risks ahead of procurement.</li>
+              <li>Coordinated the NDA, quote, and purchase terms with AEye for the selected LiDAR.</li>
+              <li>Wrote an installer RFQ and received quotes from five installers.</li>
             </ul>
           </article>
 
@@ -803,9 +821,18 @@
 
           <div class="callout">
             <p>
-              The trade study resulted in a recommended field-deployable monitoring architecture in the $50K–$60K range for the City. The recommendation covered sensor configuration, system layout, procurement risk, and a path to installation, giving the client a complete basis for moving into procurement and deployment.
+              The trade study produced a field-deployable monitoring architecture in the $50K–$60K range, covering sensor configuration, system layout, procurement risk, and a path to installation. The selected LiDAR was then purchased.
             </p>
           </div>
+
+          <hr class="section-divider" />
+
+          <article class="section-block nav-target" id="lidar-pipeline">
+            <h2>LiDAR Data Pipeline</h2>
+            <p>
+              Once the sensor arrived, I wrote a Python pipeline for its raw UDP output. It decoded about 26,000 packets into 203 point-cloud frames and checked every frame for malformed data, gaps, and coordinate bounds.
+            </p>
+          </article>
         </section>
       </div>
     </div>
