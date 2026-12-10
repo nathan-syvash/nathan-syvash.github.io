@@ -364,12 +364,12 @@
 
     /* Work */
     #work {
-      height: 100vh;
+      height: auto;
       min-height: 100vh;
     }
 
     .work-section {
-      height: 85vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       padding-top: calc(var(--header-height) + 20px);
@@ -390,7 +390,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
       align-items: stretch;
       padding-top: 0;
@@ -803,6 +803,14 @@
         font-size: 12.5px;
       }
 
+      .work-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .work-timeline::before {
+        display: none;
+      }
+
       .contact-layout {
         gap: 36px;
       }
@@ -1161,12 +1169,27 @@ Built and tested a precision optical encoder at MIT CSAIL.</div>
             <article class="work-item">
               <div class="work-point"></div>
               <div class="work-card">
-                <div class="timeline-year">Since Jan. 2026</div>
+                <div class="timeline-year">Jan. to May 2026</div>
                 <h3 class="timeline-role">Mechanical Engineer</h3>
-                <div class="timeline-org">Ithaca Clean Energy</div>
+                <div class="timeline-org">Ithaca Clean Energy (promoted from intern)</div>
                 <ul class="timeline-bullets">
-                  <li>Lead design and installation planning for a coastal vessel-monitoring project, assessing 5 LiDAR manufacturers, multiple fixed/PTZ camera options and installation providers for a 200-400 m tracking application by evaluating coverage, IP rating, integration risk, and cost.</li>
-                  <li>Authored installation requirements for a 200-400 m coastal deployment by defining mounting, power, corrosion, vibration, and commissioning requirements for marine-exposed hardware.</li>
+                  <li>Selected the LiDAR for a 200-400 m coastal vessel-monitoring system after scoring 12 options on range, environmental rating, power, integration risk, lead time, and cost, then coordinated the purchase with the supplier.</li>
+                  <li>Wrote installation requirements for marine-exposed hardware (mounting, power, corrosion, vibration, commissioning) and an installer RFQ that brought back five quotes.</li>
+                  <li>Fixed field dropouts in the LoRaWAN system from my internship by reproducing them with forced-unplug tests, then adding auto-reconnect logic and SQLite logging.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="work-item">
+              <div class="work-point"></div>
+              <div class="work-card">
+                <div class="timeline-year">Jun. to Nov. 2026</div>
+                <h3 class="timeline-role">Mechanical Engineer (Contract)</h3>
+                <div class="timeline-org">EVident Battery</div>
+                <ul class="timeline-bullets">
+                  <li>Redesigned a vibration sensor enclosure around a fixed PCB, sizing a snap-fit lid catch with strain hand calculations to cut material 11%, and ran the catch through 500 cycles on test rigs I built.</li>
+                  <li>Developed silicone sleeve casting tooling through 11 versions and reached zero voids in six sleeves after reordering the pour and degassing steps.</li>
+                  <li>Wrote the DFMEA and validation plan the team adopted, built and inspected 150 production units, and fixed sealing failures caused by trapped wiring.</li>
                 </ul>
               </div>
             </article>
